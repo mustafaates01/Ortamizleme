@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "author": "mustafa ates",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0.83, "left": -0.98, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "temp", "top": -170, "left": -170, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "light", "top": -20, "left": -170, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": 150, "left": 330, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 30, "left": 430, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 80, "left": 430, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 190,
+      "left": -150,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-dc-motor", "id": "fan", "top": 230, "left": 430, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 358.34,
+      "left": 9.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "temp:VCC", "nucleo:3V3.1", "red", [] ],
+    [ "temp:GND", "nucleo:GND.1", "black", [] ],
+    [ "temp:SIG", "nucleo:PA0", "green", [] ],
+    [ "light:VCC", "nucleo:3V3.2", "red", [] ],
+    [ "light:GND", "nucleo:GND.2", "black", [] ],
+    [ "light:SIG", "nucleo:PA1", "green", [] ],
+    [ "mpu:VCC", "nucleo:3V3.1", "red", [] ],
+    [ "mpu:GND", "nucleo:GND.3", "black", [] ],
+    [ "mpu:SCL", "nucleo:PB6", "blue", [] ],
+    [ "mpu:SDA", "nucleo:PB7", "green", [] ],
+    [ "led:A", "r1:1", "green", [] ],
+    [ "oled1:GND", "nucleo:GND.4", "black", [] ],
+    [ "oled1:VCC", "nucleo:3V3.2", "red", [] ],
+    [ "oled1:SCL", "nucleo:PB6", "blue", [] ],
+    [ "oled1:SDA", "nucleo:PB7", "green", [] ],
+    [ "r1:2", "nucleo:PA8", "green", [] ],
+    [ "led:C", "nucleo:GND.5", "black", [] ],
+    [ "btn:1.l", "nucleo:PA9", "green", [] ],
+    [ "btn:2.l", "nucleo:GND.6", "black", [] ],
+    [ "fan:1", "nucleo:PA6", "green", [] ],
+    [ "fan:2", "nucleo:GND.7", "black", [] ]
+  ],
+  "dependencies": {}
+}
